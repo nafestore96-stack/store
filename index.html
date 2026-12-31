@@ -239,12 +239,14 @@ function search(q){const t=norm(q.trim());if(!t)return P;const words=t.split(/\s
 /* ---- marketer ref ---- */
 function getRef(){try{const u=new URLSearchParams(location.search).get('ref');if(u){localStorage.setItem('nafe_ref',u);return u;}return localStorage.getItem('nafe_ref')||'';}catch(e){return '';}}
 let REF=getRef();
+let MARGIN=0; let MY_MARGIN=50;
 /* ---- account state ---- */
 let USER=null; try{USER=JSON.parse(localStorage.getItem('nafe_user')||'null');}catch(e){}
 function setUser(u){USER=u;try{ if(u) localStorage.setItem('nafe_user',JSON.stringify(u)); else localStorage.removeItem('nafe_user'); }catch(e){}}
 function isGuest(){try{return localStorage.getItem('nafe_guest')==='1';}catch(e){return false;}}
 function setGuest(){try{localStorage.setItem('nafe_guest','1');}catch(e){}}
 
+function priceOf(p){ return p.price + (REF ? MARGIN : 0); }
 function postJSON(data){
   return fetch(WEBAPP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(r=>r.json());
 }
@@ -260,7 +262,7 @@ let shown=24;
 function card(p){
   const b='';
   return '<a class="card" href="#/p/'+p.id+'">'+b+'<div class="thumb"><img loading="lazy" decoding="async" src="'+esc(p.img)+'" alt="'+esc(p.name)+'"></div>'+
-    '<p class="n">'+esc(p.name)+'</p><p class="p">'+p.price+' جنيه</p></a>';
+    '<p class="n">'+esc(p.name)+'</p><p class="p">'+priceOf(p)+' جنيه</p></a>';
 }
 function grid(list){return '<section class="grid">'+list.map(card).join('')+'</section>';}
 function refBar(){ if(!REF) return ''; return '<div class="refbar">انت داخل بكود مسوّق: <b>'+esc(REF)+'</b></div>'; }
@@ -328,7 +330,7 @@ function productView(id){
     (imgs.length>1?'<div class="thumbs">'+imgs.map((u,i)=>'<button class="'+(i===0?'on':'')+'" data-u="'+esc(u)+'"><img src="'+esc(u)+'" alt=""></button>').join('')+'</div>':'')+
     '</div><div>'+
     '<h2>'+esc(p.name)+'</h2>'+
-    '<div class="price-row"><span class="price">'+p.price+' <small>جنيه</small></span></div>'+
+    '<div class="price-row"><span class="price">'+priceOf(p)+' <small>جنيه</small></span></div>'+
     '<div class="tags"><span class="tag">الدفع عند الاستلام</span><span class="tag gray">'+esc(p.cat)+'</span></div>'+
     (p.desc?'<div class="block" style="margin-top:12px"><h4>وصف المنتج</h4><p class="desc">'+esc(p.desc)+'</p></div>':'')+
     '<div class="block" style="margin-top:12px"><h4>تفاصيل الطلب</h4><div class="info">'+
@@ -342,7 +344,7 @@ function productView(id){
     '</div></div>'+
     (rel.length?'<div class="sec-h"><h3>منتجات تانية من '+esc(p.cat)+'</h3></div>'+grid(rel):'');
   const bar=document.getElementById('stickybar');
-  bar.innerHTML='<span class="sp-price">'+p.price+' جنيه</span><a class="btn" href="#/order/'+p.id+'">اطلب دلوقتي</a>';
+  bar.innerHTML='<span class="sp-price">'+priceOf(p)+' جنيه</span><a class="btn" href="#/order/'+p.id+'">اطلب دلوقتي</a>';
   document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{
     document.getElementById('mainimg').src=b.getAttribute('data-u');
     document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
@@ -357,9 +359,9 @@ function orderView(id, qty){
   let q=parseInt(qty||'1',10); if(!(q>=1)) q=1; if(q>50) q=50;
   const govOpts='<option value="">اختر المحافظة</option>'+GOVS.map(g=>'<option>'+g+'</option>').join('');
   view.innerHTML=
-   '<div class="ocard"><img src="'+esc(p.img)+'" alt=""><div><div class="t">'+esc(p.name)+'</div><div class="p">'+p.price+' جنيه للقطعة</div></div></div>'+
+   '<div class="ocard"><img src="'+esc(p.img)+'" alt=""><div><div class="t">'+esc(p.name)+'</div><div class="p">'+priceOf(p)+' جنيه للقطعة</div></div></div>'+
    '<div class="field"><label>الكمية</label><div class="qty"><button type="button" id="minus">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="50" value="'+q+'"><button type="button" id="plus">+</button></div></div>'+
-   '<div class="totalrow"><span>الإجمالي (قبل الشحن)</span><b id="total">'+(p.price*q)+' جنيه</b></div>'+
+   '<div class="totalrow"><span>الإجمالي (قبل الشحن)</span><b id="total">'+(priceOf(p)*q)+' جنيه</b></div>'+
    '<div class="field"><label for="o-name">الاسم</label><input id="o-name" type="text" placeholder="اسمك بالكامل" autocomplete="name"></div>'+
    '<div class="field"><label for="o-phone">رقم الموبايل</label><input id="o-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right"></div>'+
    '<div class="field"><label for="o-gov">المحافظة</label><select id="o-gov">'+govOpts+'</select></div>'+
@@ -371,7 +373,7 @@ function orderView(id, qty){
    '<p class="hint">الدفع عند الاستلام. الشحن بيتحدد حسب المحافظة وهنتأكد معاك على التليفون. مفيش أي دفع أونلاين.</p>';
 
   const qtyEl=document.getElementById('qty'), totalEl=document.getElementById('total');
-  function upd(){ q=Math.max(1,Math.min(50,parseInt(qtyEl.value||'1',10)||1)); qtyEl.value=q; totalEl.textContent=(p.price*q)+' جنيه'; }
+  function upd(){ q=Math.max(1,Math.min(50,parseInt(qtyEl.value||'1',10)||1)); qtyEl.value=q; totalEl.textContent=(priceOf(p)*q)+' جنيه'; }
   document.getElementById('minus').onclick=()=>{qtyEl.value=Math.max(1,q-1);upd();};
   document.getElementById('plus').onclick=()=>{qtyEl.value=Math.min(50,q+1);upd();};
   qtyEl.addEventListener('input',upd);
@@ -390,7 +392,7 @@ function orderView(id, qty){
     if(addr.length<10){err.textContent='اكتب العنوان بالتفصيل (الشارع والعمارة والشقة).';return;}
     err.textContent='';
     const orderNo=genOrderNo();
-    const payload={type:'order',orderNo:orderNo,name:name,phone:phone,gov:gov,address:addr,product:p.name,productId:p.id,qty:q,price:p.price,ref:ref,note:note};
+    const payload={type:'order',orderNo:orderNo,name:name,phone:phone,gov:gov,address:addr,product:p.name,productId:p.id,qty:q,price:priceOf(p),basePrice:p.price,profit:(priceOf(p)-p.price),ref:ref,note:note};
     btn.disabled=true; btn.textContent='جارٍ إرسال الطلب…';
     postJSON(payload).then(r=>{
       if(!r||!r.ok) throw new Error('bad');
@@ -506,17 +508,39 @@ function accountView(){
   const link='https://nafestore96-stack.github.io/store/?ref='+(USER.code||'');
   view.innerHTML='<div class="acct"><div class="who"><div class="av">'+esc((USER.name||'ن').trim().charAt(0))+'</div><div><div class="nm">'+esc(USER.name||'')+'</div><div class="ph">'+esc(USER.phone||'')+'</div></div></div>'+
    '<div class="tags" style="margin-top:10px"><span class="tag">'+(isM?'مسوّق':'مشتري')+'</span></div>'+
-   (isM?'<div class="stat"><div><b id="ordcount">…</b><span>أوردر بكودك</span></div><div><b>'+(USER.code||'')+'</b><span>كود المسوّق</span></div></div>':'')+
+   (isM?'<div class="stat"><div><b id="ordcount">…</b><span>أوردر بكودك</span></div><div><b id="totprofit">…</b><span>إجمالي اللي ليك</span></div></div>':'')+
    '</div>'+
+   (isM?'<div class="block" style="margin-bottom:12px"><h4>ربحي على كل منتج</h4><div class="row" style="display:flex;gap:8px;align-items:center"><input id="mymargin" type="number" inputmode="numeric" min="0" max="500" value="'+(USER.margin||50)+'" style="flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit"><button id="savemargin" type="button" style="border:0;background:var(--teal);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700">حفظ</button></div><p class="hint">ده الربح اللي بيتزود على سعرنا ويظهر للي بيدخل من لينكك. تقدر تغيره في أي وقت.</p></div>':'')+
    (isM?'<div class="reflink"><b>لينك المسوّق بتاعك — انشره وكل أوردر يجي منه يتسجّل باسمك</b><div class="row"><input id="myref" readonly value="'+esc(link)+'"><button id="myrefcopy" type="button">نسخ</button></div></div>':'')+
+   (isM?'<div class="block" style="margin-top:12px"><h4>محفظتي</h4><p class="hint" style="margin:0 0 8px">ربحك بيدخل محفظتك فورًا بعد ما الأوردر يتسلم. أقل مبلغ للتحويل ١٠٠ جنيه.</p><button class="btn alt" id="withdrawbtn" type="button" disabled>اطلب تحويل</button><p class="err" id="withdrawmsg"></p></div><div class="block" style="margin-top:12px"><h4>أوردراتي</h4><div id="orderslist"><p class="hint">…</p></div></div>':'')+
    (isM?'<a class="btn" href="#/sell" style="margin-top:16px">ازاي تبيع معانا</a>':'')+
    '<a class="btn alt" href="#/" style="margin-top:10px">تصفح المنتجات</a>'+
    '<button class="logout" id="logout" type="button">تسجيل خروج</button>';
   const cb=document.getElementById('myrefcopy');
   if(cb) cb.onclick=()=>{const i=document.getElementById('myref');i.select();try{document.execCommand('copy');}catch(e){} if(navigator.clipboard)navigator.clipboard.writeText(link).catch(()=>{});cb.textContent='تم النسخ ✓';setTimeout(()=>cb.textContent='نسخ',1500);};
   document.getElementById('logout').onclick=()=>{ setUser(null); location.hash='#/login'; route(); };
+  const sm=document.getElementById('savemargin');
+  if(sm) sm.onclick=()=>{ const mv=Math.max(0,Math.min(500,parseInt(document.getElementById('mymargin').value||'0',10)||0)); USER.margin=mv; setUser(USER); sm.textContent='تم ✓'; postJSON({type:'setmargin',code:USER.code||'',margin:mv}).catch(()=>{}); setTimeout(()=>sm.textContent='حفظ',1500); };
   if(isM){
-    postJSON({type:'stats',code:USER.code||''}).then(r=>{ const el=document.getElementById('ordcount'); if(el) el.textContent=(r&&r.ok)?r.orders:'0'; }).catch(()=>{ const el=document.getElementById('ordcount'); if(el) el.textContent='0'; });
+    function loadAcct(){
+      postJSON({type:'account',code:USER.code||''}).then(r=>{
+        if(!r||!r.ok) return;
+        const orders=r.orders||[], tr=r.transfers||[];
+        const done=orders.filter(o=>String(o.status).trim()==='تم التسليم');
+        const earned=done.reduce((s,o)=>s+(+o.profit||0),0);
+        const sent=tr.reduce((s,t)=>s+(+t.amount||0),0);
+        const bal=earned-sent;
+        const el=document.getElementById('ordcount'); if(el) el.textContent=orders.length;
+        const tp=document.getElementById('totprofit'); if(tp) tp.textContent=bal+' جنيه';
+        const wb=document.getElementById('withdrawbtn'), wm=document.getElementById('withdrawmsg');
+        if(wb){ if(bal>=100){ wb.disabled=false; wb.textContent='اطلب تحويل '+bal+' جنيه'; wm.textContent=''; } else { wb.disabled=true; wb.textContent='اطلب تحويل'; wm.textContent='أقل مبلغ للتحويل ١٠٠ جنيه'; } }
+        const ol=document.getElementById('orderslist');
+        if(ol){ ol.innerHTML=orders.length?orders.slice().reverse().map(o=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px"><span>'+esc(o.product||'')+'</span><span>'+esc(o.status||'')+' · ربح '+ (o.profit||0) +' ج</span></div>').join(''):'<p class="hint">مفيش أوردرات لسه.</p>'; }
+        const wb2=document.getElementById('withdrawbtn');
+        if(wb2) wb2.onclick=()=>{ wb2.disabled=true; postJSON({type:'withdraw',code:USER.code||'',amount:bal}).then(x=>{ if(x&&x.ok){ loadAcct(); } else { wb2.disabled=false; wm.textContent=(x&&x.error==='min_100')?'أقل مبلغ للتحويل ١٠٠ جنيه':'مش قادر أطلب تحويل دلوقتي.'; } }).catch(()=>{ wb2.disabled=false; }); };
+      }).catch(()=>{});
+    }
+    loadAcct();
   }
 }
 
@@ -529,7 +553,7 @@ function sellView(){
    '<div class="step"><div class="num">3</div><div><h5>الأوردر يجيلنا</h5><p>لما زبون يطلب من لينكك، الأوردر يتسجّل بكودك تلقائيًا وتوصلك بياناته.</p></div></div>'+
    '<div class="step"><div class="num">4</div><div><h5>إحنا نشحن ونحصّل</h5><p>بنشحن المنتج للزبون والدفع عند الاستلام. وبعد التوصيل بنحاسبك على ربحك.</p></div></div>'+
    '</div>'+
-   '<div class="block"><h4>برنامج المسوقين — العمولة</h4><p class="desc">ربحك هو الفرق بين سعرنا وسعر اللي تبيعه بيه للزبون — انت اللي تحدد سعر البيع فوق سعرنا، والفرق كله ليك. مفيش أي رسوم تسجيل ولا اشتراك، ومفيش فلوس بتتدفع على الموقع. كل مسوّق ليه لينك بكود خاص بيه، وكل أوردر يجي من اللينك بيتسجّل باسمه، وتقدر تتابع عدد أوردراتك من صفحة «حسابي».</p></div>'+
+   '<div class="block"><h4>برنامج المسوقين — العمولة</h4><p class="desc" style="margin-bottom:8px"><b>مستحقاتك بتتحول على فودافون كاش بعد ما الأوردر يوصل ويتقبض.</b><br>ربحك بيدخل محفظتك فورًا بعد ما الأوردر يتسلم، وأقل تحويل ١٠٠ جنيه.</p><p class="desc">ربحك هو الفرق بين سعرنا وسعر اللي تبيعه بيه للزبون — انت اللي تحدد سعر البيع فوق سعرنا، والفرق كله ليك. مفيش أي رسوم تسجيل ولا اشتراك، ومفيش فلوس بتتدفع على الموقع. كل مسوّق ليه لينك بكود خاص بيه، وكل أوردر يجي من اللينك بيتسجّل باسمه، وتقدر تتابع عدد أوردراتك من صفحة «حسابي».</p></div>'+
    '<div class="sec-h"><h3>قنواتنا</h3></div>'+
    '<div class="chan">'+
    '<a href="https://www.facebook.com/people/%D9%86%D8%A7%D9%81%D8%B9/61596867716884/" target="_blank" rel="noopener"><span class="ci">📘</span><span>فيسبوك نافع ستور</span></a>'+
@@ -571,7 +595,7 @@ function chatReply(q){
   let started=false;
   fab.onclick=()=>{ box.classList.toggle('open'); if(box.classList.contains('open')&&!started){started=true; add('أهلًا بيك في نافع ستور 👋 اسألني عن الأسعار، التوصيل، الدفع، الاسترجاع، أو التسجيل كمسوّق.','bot');} };
   document.getElementById('chatclose').onclick=()=>box.classList.remove('open');
-  form.onsubmit=(e)=>{ e.preventDefault(); const q=inp.value.trim(); if(!q) return; add(esc(q),'me'); inp.value=''; setTimeout(()=>add(chatReply(q),'bot'),250); };
+  form.onsubmit=(e)=>{ e.preventDefault(); const q=inp.value.trim(); if(!q) return; add(esc(q),'me'); inp.value=''; setTimeout(()=>add(chatReply(q),'bot'),200); };
 })();
 
 function route(){
@@ -600,6 +624,7 @@ function route(){
   document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on', a.getAttribute('data-k')===k));
   window.scrollTo(0,0);
 }
+if(REF){ postJSON({type:'getmargin',code:REF}).then(r=>{ if(r&&r.ok){ MARGIN=+r.margin||0; route(); } }).catch(()=>{}); }
 document.getElementById('back').addEventListener('click',()=>{ history.length>1?history.back():location.hash='#/'; });
 window.addEventListener('hashchange',route);
 route();
