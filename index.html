@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نافع ستور — كل اللي محتاجه بيتك</title>
+<meta name="description" content="نافع ستور: منتجات منزلية وعناية وأطفال بأفضل الأسعار، الدفع عند الاستلام والتوصيل لمعظم محافظات مصر.">
+<meta name="theme-color" content="#0e7a6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e7a6b'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff' font-family='Arial'%3E%D9%86%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+ --ink:#2b2320; --ink2:#6b5e59; --ink3:#9a8d87;
+ --teal:#0e7a6b; --teal-d:#0a5c50; --teal-l:#e6f4f1;
+ --page:#faf8f6; --card:#fff; --line:#ece5e0; --chip:#f2ece8;
+ --amber:#c97a1a; --amber-l:#fdf3e3;
+ --nav:calc(60px + env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--page);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:var(--nav)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img{display:block}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;background:rgba(250,248,246,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(9px + env(safe-area-inset-top)) 16px 9px;min-height:54px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.top .sp{flex:1}
+.iconbtn{width:38px;height:38px;border-radius:999px;border:0;background:var(--chip);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.iconbtn svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.backbtn{display:none;width:36px;height:36px;border-radius:999px;border:0;background:var(--chip);font-size:20px;line-height:1;cursor:pointer}
+body.sub .backbtn{display:flex;align-items:center;justify-content:center}
+body.sub .brand{font-size:16px}
+body.sub .brand .logo{display:none}
+main{padding:14px 16px 26px;max-width:1060px;margin:0 auto}
+.hero{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-d) 100%);color:#fff;border-radius:22px;padding:22px 18px 18px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero h2{margin:0 0 4px;font-size:23px;line-height:1.35;font-weight:800}
+.hero p{margin:0 0 14px;font-size:13.5px;opacity:.9;line-height:1.7}
+.hero .searchbar{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:11px 14px;color:var(--ink2);font-size:14px;position:relative;z-index:1}
+.hero .searchbar svg{width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:1.8}
+.hero .stats{display:flex;gap:8px;margin-top:12px;font-size:12px;position:relative;z-index:1}
+.hero .stats span{background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+.refbar{background:var(--teal-l);border:1px solid #cfe7e2;color:var(--teal-d);border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.refbar b{font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;margin:0 -16px;padding-inline:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.sec-h h3{margin:0;font-size:17px;font-weight:700}
+.sec-h a{font-size:13px;color:var(--teal);font-weight:600}
+.hscroll{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .card{flex:0 0 150px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+.card{display:flex;flex-direction:column;gap:6px;position:relative}
+.card .thumb{width:100%;aspect-ratio:1/1;border-radius:14px;background:#f3eeea;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .n{margin:0;font-size:13.5px;line-height:1.45;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .p{margin:0;font-size:15px;font-weight:800;color:var(--teal)}
+.card .badge{position:absolute;top:8px;inset-inline-start:8px;background:var(--amber);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.card .badge.new{background:var(--teal)}
+.cats{display:grid;gap:10px}
+.cat{display:flex;align-items:center;gap:12px;padding:13px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.cat .ic{width:42px;height:42px;border-radius:12px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:20px}
+.cat .t{font-size:15px;font-weight:700}
+.cat .c{font-size:12.5px;color:var(--ink2)}
+.cat .go{margin-inline-start:auto;color:var(--ink3);font-size:20px}
+.searchbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:0 0 14px}
+.searchbox input{flex:1;border:0;outline:0;background:transparent;font:inherit;color:var(--ink);min-width:0}
+.searchbox svg{width:18px;height:18px;stroke:var(--ink2);fill:none;stroke-width:1.8}
+.empty{margin:32px 0;text-align:center;color:var(--ink2);font-size:14px}
+.count{color:var(--ink2);font-size:13px;margin:0 0 12px}
+.more{display:block;width:100%;margin-top:16px;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px;cursor:pointer}
+/* product */
+.product{display:grid;gap:16px}
+.gallery .main{width:100%;aspect-ratio:1/1;border-radius:18px;background:#f3eeea;overflow:hidden;position:relative}
+.gallery .main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:0 0 58px;height:58px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:#f3eeea;cursor:pointer}
+.thumbs button.on{border-color:var(--teal)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.product h2{margin:0;font-size:19px;line-height:1.5;font-weight:700}
+.price-row{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+.price{font-size:26px;font-weight:800;color:var(--teal)}
+.price small{font-size:14px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--teal-l);color:var(--teal-d)}
+.tag.gray{background:var(--chip);color:var(--ink2)}
+.desc{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink);white-space:pre-line}
+.block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.block h4{margin:0 0 8px;font-size:14.5px;font-weight:700}
+.info{display:grid;gap:8px;font-size:13.5px}
+.info div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.info div:last-child{border:0;padding:0}
+.info span:first-child{color:var(--ink2)}
+.info span:last-child{font-weight:600;text-align:left}
+.order{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;background:var(--teal);color:#fff;border-radius:999px;font-size:16.5px;font-weight:700;margin-top:4px;border:0;cursor:pointer;width:100%}
+.order:active{background:var(--teal-d)}
+.order svg{width:21px;height:21px;fill:#fff}
+.order.alt{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:700;margin-top:8px;min-height:48px;font-size:14.5px}
+.order.alt s{color:var(--ink3);font-weight:400;font-size:12.5px;margin-inline-start:6px}
+.stickybar{position:fixed;inset:auto 0 0 0;z-index:40;background:rgba(250,248,246,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;gap:12px;align-items:center}
+body.prod .stickybar{display:flex}
+body.prod{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+body.prod nav.tabs{display:none}
+.stickybar .sp-price{font-weight:800;font-size:19px;color:var(--teal);white-space:nowrap}
+.stickybar .order{margin:0;min-height:50px;flex:1}
+/* signup / sell */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--chip);border-radius:14px;padding:4px;margin-bottom:16px}
+.seg button{border:0;background:transparent;padding:10px;border-radius:11px;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:12px 13px;font:inherit;font-size:15px;color:var(--ink);outline:0;-webkit-appearance:none;appearance:none}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b5e59' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 13px center;padding-left:36px}
+.hint{font-size:12.5px;color:var(--ink2);margin:6px 0 0;line-height:1.7}
+.reflink{background:var(--teal-l);border:1px solid #cfe7e2;border-radius:14px;padding:12px;margin-top:12px;font-size:13px;word-break:break-all}
+.reflink b{display:block;font-size:13px;margin-bottom:4px}
+.reflink .row{display:flex;gap:8px;align-items:center}
+.reflink input{flex:1;border:1px solid #bcdcd5;background:#fff;border-radius:10px;padding:8px 10px;font:inherit;font-size:12.5px;color:var(--ink);direction:ltr;text-align:left}
+.reflink button{border:0;background:var(--teal);color:#fff;border-radius:10px;padding:9px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.steps{display:grid;gap:12px;margin:14px 0}
+.step{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.step .num{flex:0 0 34px;height:34px;border-radius:11px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.step h5{margin:0 0 2px;font-size:15px;font-weight:700}
+.step p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.75}
+.faq{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border:0}
+.faq summary{padding:13px 14px;font-weight:700;font-size:14.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--teal);font-weight:800}
+.faq details[open] summary:after{content:"−"}
+.faq p{margin:0;padding:0 14px 13px;font-size:13.5px;color:var(--ink2);line-height:1.8}
+.note{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:18px;line-height:1.8}
+nav.tabs{position:fixed;inset:auto 0 0 0;z-index:35;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(250,248,246,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;font-size:11px;color:var(--ink2)}
+nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--teal);font-weight:700}
+@media(min-width:768px){
+ main{padding:22px 28px 30px}
+ .grid{grid-template-columns:repeat(3,1fr);gap:26px 18px}
+ .hscroll .card{flex-basis:190px}
+ .product{grid-template-columns:1fr 1fr;align-items:start;gap:28px}
+ .gallery{position:sticky;top:70px}
+ .cats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="backbtn" id="back" aria-label="رجوع">›</button>
+  <a class="brand" href="#/"><span class="logo">ن</span><span id="brandname">نافع ستور</span></a>
+  <span class="sp"></span>
+  <a class="iconbtn" href="#/search" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+</header>
+<main id="view"></main>
+<div class="stickybar" id="stickybar"></div>
+<nav class="tabs">
+  <a data-k="home" href="#/"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>الرئيسية</span></a>
+  <a data-k="cats" href="#/cats"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>الأقسام</span></a>
+  <a data-k="sell" href="#/sell"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg><span>بيع معانا</span></a>
+  <a data-k="signup" href="#/signup"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>سجّل</span></a>
+</nav>
+<script src="./data.js"></script>
+<script>
+const WA='201038625823';
+const P=window.NAFE_DATA||[];
+const byId={}; P.forEach(p=>byId[p.id]=p);
+const CAT_ICON={'أدوات منزلية':'🏠','منتجات طبية ورياضية':'🩺','تجميل وعناية شخصية':'💄','الأطفال':'🧸','اكسسورات والكرتونيات':'🎁','سيارات':'🚗','متنوعة':'📦','هدايا واكسسورات':'🎀','ملابس وموضة':'👗'};
+const CATS=(()=>{const m={};P.forEach(p=>m[p.cat]=(m[p.cat]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]);})();
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function norm(s){return String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ةه]/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'');}
+const P_NORM=P.map(p=>norm(p.name));
+function search(q){const t=norm(q.trim());if(!t)return P;const words=t.split(/\s+/);return P.filter((p,i)=>words.every(w=>P_NORM[i].includes(w)));}
+
+/* ---- marketer ref ---- */
+function getRef(){try{const u=new URLSearchParams(location.search).get('ref');if(u){localStorage.setItem('nafe_ref',u);return u;}return localStorage.getItem('nafe_ref')||'';}catch(e){return '';}}
+const REF=getRef();
+function wa(text){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(text+(REF?'\nكود المسوّق: '+REF:''));}
+function orderMsg(p){return 'مرحبًا، عايز أطلب من نافع ستور: '+p.name+' — '+p.price+' جنيه.';}
+function offerMsg(p,o){return 'مرحبًا، عايز أطلب من نافع ستور: عرض '+o.q+' قطع من '+p.name+' — '+o.p+' جنيه.';}
+
+const view=document.getElementById('view'), brandEl=document.getElementById('brandname');
+let shown=24, curList=[];
+
+function card(p){
+  const b=p.offers&&p.offers.length?'<span class="badge">عرض</span>':'';
+  return '<a class="card" href="#/p/'+p.id+'">'+b+'<div class="thumb"><img loading="lazy" decoding="async" src="'+esc(p.img)+'" alt="'+esc(p.name)+'" onerror="this.parentNode.style.background=\'#eee\'"></div>'+
+    '<p class="n">'+esc(p.name)+'</p><p class="p">'+p.price+' جنيه</p></a>';
+}
+function grid(list){return '<section class="grid">'+list.map(card).join('')+'</section>';}
+
+function refBar(){
+  if(!REF) return '';
+  return '<div class="refbar"><span>انت داخل بكود مسوّق: <b>'+esc(REF)+'</b> — هيتحسب مع الأوردر</span></div>';
+}
+
+function home(){
+  brandEl.textContent='نافع ستور';
+  const featured=P.filter(p=>p.offers&&p.offers.length).slice(0,10);
+  const picks=[]; for(let i=3;i<P.length&&picks.length<8;i+=Math.floor(P.length/8)) picks.push(P[i]);
+  const chips=CATS.map(c=>'<a class="chip" href="#/c/'+encodeURIComponent(c[0])+'">'+esc(c[0])+'</a>').join('');
+  view.innerHTML=refBar()+
+   '<div class="hero"><h2>كل اللي محتاجه بيتك في مكان واحد</h2><p>منتجات منزلية وعناية وأطفال ومزيد — الدفع عند الاستلام والتوصيل لمعظم محافظات مصر.</p>'+
+   '<a class="searchbar" href="#/search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>ابحث عن منتج…</span></a>'+
+   '<div class="stats"><span>الدفع عند الاستلام</span><span>'+P.length+' منتج</span></div></div>'+
+   '<div class="chips">'+chips+'</div>'+
+   (featured.length?'<div class="sec-h"><h3>عروض</h3><a href="#/offers">شاهد الكل</a></div><div class="hscroll">'+featured.map(card).join('')+'</div>':'')+
+   '<div class="sec-h"><h3>مختارات نافع ستور</h3></div><div class="hscroll">'+picks.map(card).join('')+'</div>'+
+   '<div class="sec-h"><h3>كل المنتجات</h3><span class="count">'+P.length+' منتج</span></div>'+
+   '<div id="allgrid">'+grid(P.slice(0,shown))+'</div>'+
+   (P.length>shown?'<button class="more" id="more">اعرض المزيد ('+(P.length-shown)+')</button>':'')+
+   '<p class="note">السعر للمنتج فقط. الشحن بيتحدد حسب المحافظة، والدفع عند الاستلام.<br>للطلب والاستفسار: واتساب 01038625823</p>';
+  const m=document.getElementById('more');
+  if(m) m.onclick=()=>{shown+=24; document.getElementById('allgrid').innerHTML=grid(P.slice(0,shown)); if(P.length<=shown)m.remove(); else m.textContent='اعرض المزيد ('+(P.length-shown)+')';};
+}
+
+function catsView(){
+  brandEl.textContent='الأقسام';
+  view.innerHTML='<div class="cats">'+CATS.map(c=>'<a class="cat" href="#/c/'+encodeURIComponent(c[0])+'"><span class="ic">'+(CAT_ICON[c[0]]||'📦')+'</span><span><div class="t">'+esc(c[0])+'</div><div class="c">'+c[1]+' منتج</div></span><span class="go">‹</span></a>').join('')+'</div>';
+}
+
+function catView(name){
+  brandEl.textContent=name;
+  const list=P.filter(p=>p.cat===name);
+  let n=24;
+  function draw(){
+    view.innerHTML='<p class="count">'+list.length+' منتج</p>'+grid(list.slice(0,n))+(list.length>n?'<button class="more" id="more">اعرض المزيد ('+(list.length-n)+')</button>':'');
+    const m=document.getElementById('more'); if(m) m.onclick=()=>{n+=24;draw();};
+  }
+  draw();
+}
+
+function offersView(){
+  brandEl.textContent='العروض';
+  const list=P.filter(p=>p.offers&&p.offers.length);
+  view.innerHTML='<p class="count">'+list.length+' عرض</p>'+grid(list);
+}
+
+function searchView(){
+  brandEl.textContent='بحث';
+  view.innerHTML='<div class="searchbox"><input id="q" type="search" placeholder="اكتب اسم المنتج…" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><div id="res">'+grid(P.slice(0,24))+'</div>';
+  const q=document.getElementById('q'), res=document.getElementById('res');
+  q.addEventListener('input',()=>{
+    const list=search(q.value);
+    res.innerHTML=list.length?grid(list.slice(0,60))+(list.length>60?'<p class="count" style="margin-top:14px">+ '+(list.length-60)+' نتيجة تانية، اكتب كلمة أدق</p>':''):'<p class="empty">مفيش نتائج لـ«'+esc(q.value)+'»</p>';
+  });
+  q.focus();
+}
+
+function productView(id){
+  const p=byId[id];
+  if(!p){view.innerHTML='<p class="empty">المنتج مش موجود.</p>';return;}
+  brandEl.textContent='تفاصيل المنتج';
+  const imgs=[p.img].concat(p.imgs||[]);
+  const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  const offers=(p.offers||[]).map(o=>'<a class="order alt" href="'+wa(offerMsg(p,o))+'" target="_blank" rel="noopener">عرض '+o.q+' قطع — '+o.p+' جنيه<s>بدل '+o.q*p.price+' جنيه</s></a>').join('');
+  view.innerHTML='<div class="product"><div class="gallery">'+
+    '<div class="main"><img id="mainimg" src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'"></div>'+
+    (imgs.length>1?'<div class="thumbs">'+imgs.map((u,i)=>'<button class="'+(i===0?'on':'')+'" data-u="'+esc(u)+'"><img src="'+esc(u)+'" alt=""></button>').join('')+'</div>':'')+
+    '</div><div>'+
+    '<h2>'+esc(p.name)+'</h2>'+
+    '<div class="price-row"><span class="price">'+p.price+' <small>جنيه</small></span></div>'+
+    '<div class="tags"><span class="tag">الدفع عند الاستلام</span><span class="tag gray">'+esc(p.cat)+'</span></div>'+
+    (p.desc?'<div class="block" style="margin-top:12px"><h4>وصف المنتج</h4><p class="desc">'+esc(p.desc)+'</p></div>':'')+
+    '<div class="block" style="margin-top:12px"><h4>تفاصيل الطلب</h4><div class="info">'+
+      '<div><span>القسم</span><span><a href="#/c/'+encodeURIComponent(p.cat)+'" style="color:var(--teal)">'+esc(p.cat)+'</a></span></div>'+
+      '<div><span>طريقة الدفع</span><span>عند الاستلام</span></div>'+
+      '<div><span>الشحن</span><span>يتحدد حسب المحافظة</span></div>'+
+      '<div><span>التوصيل</span><span>لمعظم محافظات مصر</span></div>'+
+    '</div></div>'+
+    '<a class="order" href="'+wa(orderMsg(p))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-1.9-.6-3.9-2-5.3-4-.6-.9-1.1-1.9-1.2-2.9 0-.6.3-1.3.7-1.7.2-.2.4-.3.6-.3h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.5.9 1.1 1.6 1.9 2.1.3.2.5.2.7 0l.6-.6c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .2 0 .7-.1 1.4Z"/></svg>اطلب على واتساب</a>'+
+    offers+
+    '</div></div>'+
+    (rel.length?'<div class="sec-h"><h3>منتجات تانية من '+esc(p.cat)+'</h3></div>'+grid(rel):'');
+  const bar=document.getElementById('stickybar');
+  bar.innerHTML='<span class="sp-price">'+p.price+' جنيه</span><a class="order" href="'+wa(orderMsg(p))+'" target="_blank" rel="noopener">اطلب على واتساب</a>';
+  document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{
+    document.getElementById('mainimg').src=b.getAttribute('data-u');
+    document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  });
+}
+
+const GOVS=['القاهرة','الجيزة','الإسكندرية','القليوبية','الدقهلية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+let signRole='marketer';
+
+function signupView(){
+  brandEl.textContent='سجّل معانا';
+  const govOpts='<option value="">اختر المحافظة</option>'+GOVS.map(g=>'<option>'+g+'</option>').join('');
+  view.innerHTML='<h2 style="margin:0 0 4px;font-size:21px">سجّل معانا</h2>'+
+   '<p class="hint" style="margin:0 0 14px">اختار انت مسوّق ولا عايز تشتري، واملأ البيانات — هنرد عليك على واتساب.</p>'+
+   '<div class="seg"><button id="segM" class="'+(signRole==='marketer'?'on':'')+'">أنا مسوّق</button><button id="segB" class="'+(signRole==='buyer'?'on':'')+'">عايز أشتري</button></div>'+
+   '<div class="field"><label for="f-name">الاسم</label><input id="f-name" type="text" placeholder="اسمك بالكامل" autocomplete="name"></div>'+
+   '<div class="field"><label for="f-phone">رقم الواتساب</label><input id="f-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right"></div>'+
+   '<div class="field"><label for="f-gov">المحافظة</label><select id="f-gov">'+govOpts+'</select></div>'+
+   '<div id="mfields"><div class="field"><label for="f-method">هتسوّق إزاي؟</label><select id="f-method"><option value="">اختر الطريقة</option><option>فيسبوك</option><option>تيك توك</option><option>واتساب</option><option>انستجرام</option><option>جروبات فيسبوك</option><option>فيسبوك وتيك توك</option><option>تاني</option></select></div>'+
+   '<div class="field"><label for="f-exp">عندك خبرة في البيع أونلاين؟ (اختياري)</label><select id="f-exp"><option value="">اختر</option><option>أيوه، جربت قبل كده</option><option>لأ، أول مرة</option></select></div></div>'+
+   '<div id="bfields" style="display:none"><div class="field"><label for="f-want">عايز تسأل عن إيه؟ (اختياري)</label><textarea id="f-want" placeholder="اسم المنتج أو استفسارك"></textarea></div></div>'+
+   '<div id="reflink"></div>'+
+   '<a class="order" id="sendwa" href="#" target="_blank" rel="noopener">ابعت البيانات على واتساب</a>'+
+   '<p class="hint">مفيش أي فلوس بتتدفع على الموقع، ولا رسوم تسجيل. البيانات بتروح على واتساب نافع ستور مباشرة.</p>';
+
+  const segM=document.getElementById('segM'), segB=document.getElementById('segB');
+  const mf=document.getElementById('mfields'), bf=document.getElementById('bfields');
+  function setRole(r){signRole=r;segM.classList.toggle('on',r==='marketer');segB.classList.toggle('on',r==='buyer');mf.style.display=r==='marketer'?'':'none';bf.style.display=r==='buyer'?'':'none';build();}
+  segM.onclick=()=>setRole('marketer'); segB.onclick=()=>setRole('buyer');
+
+  function code(){
+    const ph=(document.getElementById('f-phone').value||'').replace(/\D/g,'');
+    return ph.length>=4?'M'+ph.slice(-4):'';
+  }
+  function build(){
+    const name=document.getElementById('f-name').value.trim(), ph=document.getElementById('f-phone').value.trim(), gov=document.getElementById('f-gov').value;
+    const c=code();
+    const rl=document.getElementById('reflink');
+    if(signRole==='marketer'&&c){
+      const link='https://nafestore96-stack.github.io/store/?ref='+c;
+      rl.innerHTML='<div class="reflink"><b>لينك المسوّق بتاعك (كل أوردر يجي منه يتسجّل باسمك)</b><div class="row"><input id="reflinkin" readonly value="'+esc(link)+'"><button id="copyref">نسخ</button></div></div>';
+      document.getElementById('copyref').onclick=()=>{const i=document.getElementById('reflinkin');i.select();try{document.execCommand('copy');}catch(e){} if(navigator.clipboard)navigator.clipboard.writeText(link).catch(()=>{});document.getElementById('copyref').textContent='تم النسخ ✓';setTimeout(()=>document.getElementById('copyref').textContent='نسخ',1500);};
+    } else rl.innerHTML='';
+    let msg='';
+    if(signRole==='marketer'){
+      const method=document.getElementById('f-method').value, exp=document.getElementById('f-exp').value;
+      msg='مرحبًا، عايز أسجّل مسوّق مع نافع ستور.\nالاسم: '+(name||'-')+'\nالرقم: '+(ph||'-')+'\nالمحافظة: '+(gov||'-')+'\nطريقة التسويق: '+(method||'-')+(exp?'\nخبرة: '+exp:'')+(c?'\nكود المسوّق: '+c:'')+(REF?'\n(داخل من كود: '+REF+')':'');
+    } else {
+      const want=document.getElementById('f-want').value.trim();
+      msg='مرحبًا، عايز أشتري من نافع ستور.\nالاسم: '+(name||'-')+'\nالرقم: '+(ph||'-')+'\nالمحافظة: '+(gov||'-')+(want?'\nالاستفسار: '+want:'')+(REF?'\nكود المسوّق: '+REF:'');
+    }
+    document.getElementById('sendwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  }
+  ['f-name','f-phone','f-gov','f-method','f-exp','f-want'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',build);});
+  document.getElementById('f-method').addEventListener('change',build);
+  document.getElementById('f-exp').addEventListener('change',build);
+  document.getElementById('f-gov').addEventListener('change',build);
+  build();
+}
+
+function sellView(){
+  brandEl.textContent='بيع معانا';
+  view.innerHTML='<div class="hero"><h2>اكسب من غير ما تشتري ولا تخزّن</h2><p>انت تجيب الأوردر، إحنا نشحن ونحصّل من الزبون، وتاخد ربحك.</p></div>'+
+   '<div class="steps">'+
+   '<div class="step"><div class="num">1</div><div><h5>سجّل كمسوّق</h5><p>اسمك ورقمك ومحافظتك وطريقة تسويقك — وهنبعتلك لينك خاص بيك.</p></div></div>'+
+   '<div class="step"><div class="num">2</div><div><h5>اختار منتج وانشره</h5><p>اختار من منتجاتنا وحدد سعر البيع للزبون. الفرق بين سعرنا وسعر البيع ليك.</p></div></div>'+
+   '<div class="step"><div class="num">3</div><div><h5>الأوردر يجيلنا</h5><p>لما زبون يطلب من لينكك، الأوردر بيوصلك بكودك. ابعتلنا بيانات الزبون على واتساب.</p></div></div>'+
+   '<div class="step"><div class="num">4</div><div><h5>إحنا نشحن ونحصّل</h5><p>بنشحن المنتج للزبون والدفع عند الاستلام. وبعد التوصيل بنحاسبك على ربحك.</p></div></div>'+
+   '</div>'+
+   '<div class="block"><h4>العمولة</h4><p class="desc">ربحك هو الفرق بين سعرنا وسعر اللي تبيعه بيه للزبون — انت اللي تحدد سعر البيع فوق سعرنا، والفرق كله ليك. مفيش أي رسوم تسجيل ولا اشتراك، ومفيش فلوس بتتدفع على الموقع.</p></div>'+
+   '<div class="sec-h"><h3>أسئلة شائعة</h3></div>'+
+   '<div class="faq">'+
+   '<details><summary>محتاج رأس مال أو مخزون؟</summary><p>لأ. انت مش هتشتري المنتج ولا تخزّنه — إحنا بنشحن للزبون والدفع عند الاستلام.</p></details>'+
+   '<details><summary>مين بيشحن للزبون؟</summary><p>إحنا. انت بس بتجيب الأوردر وتبعتهولنا على واتساب.</p></details>'+
+   '<details><summary>امتى أقبض ربحى؟</summary><p>بعد ما الأوردر يوصل للزبون ويتحصّل المبلغ.</p></details>'+
+   '<details><summary>إزاي أعرف إن الأوردر بتاعي؟</summary><p>لكل مسوّق لينك بكود خاص بيه. أي زبون يدخل من اللينك ده، كودك بيتبعت مع رسالة الطلب.</p></details>'+
+   '<details><summary>فيه رسوم تسجيل؟</summary><p>لأ، التسجيل مجاني بالكامل.</p></details>'+
+   '</div>'+
+   '<a class="order" href="#/signup" style="margin-top:16px">سجّل كمسوّق دلوقتي</a>';
+}
+
+function route(){
+  const h=location.hash||'#/';
+  document.body.classList.remove('prod');
+  document.body.classList.toggle('sub', h!=='#/' && h!=='#');
+  if(h==='#/'||h==='#'){ home(); }
+  else if(h==='#/cats'){ catsView(); }
+  else if(h==='#/search'){ searchView(); }
+  else if(h==='#/offers'){ offersView(); }
+  else if(h==='#/signup'){ signupView(); }
+  else if(h==='#/sell'){ sellView(); }
+  else if(h.indexOf('#/c/')===0){ catView(decodeURIComponent(h.slice(4))); }
+  else if(h.indexOf('#/p/')===0){ document.body.classList.add('prod'); productView(decodeURIComponent(h.slice(4))); }
+  else { home(); }
+  const k = h==='#/cats'?'cats':(h==='#/signup'?'signup':(h==='#/sell'?'sell':'home'));
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on', a.getAttribute('data-k')===k));
+  window.scrollTo(0,0);
+}
+document.getElementById('back').addEventListener('click',()=>{ history.length>1?history.back():location.hash='#/'; });
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
