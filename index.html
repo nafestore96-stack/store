@@ -595,7 +595,20 @@ function chatReply(q){
   let started=false;
   fab.onclick=()=>{ box.classList.toggle('open'); if(box.classList.contains('open')&&!started){started=true; add('أهلًا بيك في نافع ستور 👋 اسألني عن الأسعار، التوصيل، الدفع، الاسترجاع، أو التسجيل كمسوّق.','bot');} };
   document.getElementById('chatclose').onclick=()=>box.classList.remove('open');
-  form.onsubmit=(e)=>{ e.preventDefault(); const q=inp.value.trim(); if(!q) return; add(esc(q),'me'); inp.value=''; setTimeout(()=>add(chatReply(q),'bot'),200); };
+  form.onsubmit=(e)=>{
+    e.preventDefault(); const q=inp.value.trim(); if(!q) return;
+    add(esc(q),'me'); inp.value='';
+    const tid='tp'+Date.now();
+    const d=document.createElement('div'); d.className='b bot typing'; d.id=tid; d.textContent='...'; log.appendChild(d); log.scrollTop=log.scrollHeight;
+    const finish=(html)=>{ const el=document.getElementById(tid); if(el){ el.classList.remove('typing'); el.innerHTML=html; } log.scrollTop=log.scrollHeight; };
+    let done=false;
+    const t=setTimeout(()=>{ if(!done){ done=true; finish(chatReply(q)); } },12000);
+    postJSON({type:'chat',message:q}).then(r=>{
+      if(done) return; done=true; clearTimeout(t);
+      if(r&&r.ok&&r.reply){ finish(esc(r.reply).replace(/\n+/g,'<br>')); }
+      else { finish(chatReply(q)); }
+    }).catch(()=>{ if(done) return; done=true; clearTimeout(t); finish(chatReply(q)); });
+  };
 })();
 
 function route(){
