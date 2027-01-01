@@ -231,6 +231,7 @@ const CAT_ICON={'أدوات منزلية':'🏠','منتجات طبية وريا
 const CATS=(()=>{const m={};P.forEach(p=>m[p.cat]=(m[p.cat]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]);})();
 const GOVS=['القاهرة','الجيزة','الإسكندرية','القليوبية','الدقهلية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
 
+const PH='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#0f6b5c"/><text x="300" y="345" font-size="190" fill="#ffffff" text-anchor="middle" font-family="sans-serif">ن</text></svg>');window.PH=PH;const ONERR=' onerror="this.onerror=null;this.src=window.PH"';
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function norm(s){return String(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ةه]/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'');}
 const P_NORM=P.map(p=>norm(p.name));
@@ -261,7 +262,7 @@ let shown=24;
 
 function card(p){
   const b='';
-  return '<a class="card" href="#/p/'+p.id+'">'+b+'<div class="thumb"><img loading="lazy" decoding="async" src="'+esc(p.img)+'" alt="'+esc(p.name)+'"></div>'+
+  return '<a class="card" href="#/p/'+p.id+'">'+b+'<div class="thumb"><img loading="lazy" decoding="async" src="'+esc(p.img)+'" alt="'+esc(p.name)+'"'+ONERR+'></div>'+
     '<p class="n">'+esc(p.name)+'</p><p class="p">'+priceOf(p)+' جنيه</p></a>';
 }
 function grid(list){return '<section class="grid">'+list.map(card).join('')+'</section>';}
@@ -326,8 +327,8 @@ function productView(id){
   const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
   const offers='';
   view.innerHTML='<div class="product"><div class="gallery">'+
-    '<div class="main"><img id="mainimg" src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'"></div>'+
-    (imgs.length>1?'<div class="thumbs">'+imgs.map((u,i)=>'<button class="'+(i===0?'on':'')+'" data-u="'+esc(u)+'"><img src="'+esc(u)+'" alt=""></button>').join('')+'</div>':'')+
+    '<div class="main"><img id="mainimg" src="'+esc(imgs[0])+'" alt="'+esc(p.name)+'"'+ONERR+'></div>'+
+    (imgs.length>1?'<div class="thumbs">'+imgs.map((u,i)=>'<button class="'+(i===0?'on':'')+'" data-u="'+esc(u)+'"><img src="'+esc(u)+'" alt=""'+ONERR+'></button>').join('')+'</div>':'')+
     '</div><div>'+
     '<h2>'+esc(p.name)+'</h2>'+
     '<div class="price-row"><span class="price">'+priceOf(p)+' <small>جنيه</small></span></div>'+
@@ -359,7 +360,7 @@ function orderView(id, qty){
   let q=parseInt(qty||'1',10); if(!(q>=1)) q=1; if(q>50) q=50;
   const govOpts='<option value="">اختر المحافظة</option>'+GOVS.map(g=>'<option>'+g+'</option>').join('');
   view.innerHTML=
-   '<div class="ocard"><img src="'+esc(p.img)+'" alt=""><div><div class="t">'+esc(p.name)+'</div><div class="p">'+priceOf(p)+' جنيه للقطعة</div></div></div>'+
+   '<div class="ocard"><img src="'+esc(p.img)+'" alt=""'+ONERR+'><div><div class="t">'+esc(p.name)+'</div><div class="p">'+priceOf(p)+' جنيه للقطعة</div></div></div>'+
    '<div class="field"><label>الكمية</label><div class="qty"><button type="button" id="minus">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="50" value="'+q+'"><button type="button" id="plus">+</button></div></div>'+
    '<div class="totalrow"><span>الإجمالي (قبل الشحن)</span><b id="total">'+(priceOf(p)*q)+' جنيه</b></div>'+
    '<div class="field"><label for="o-name">الاسم</label><input id="o-name" type="text" placeholder="اسمك بالكامل" autocomplete="name"></div>'+
