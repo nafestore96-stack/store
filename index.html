@@ -257,6 +257,21 @@ function genOrderNo(){
   return 'NS-'+ymd+'-'+String(Math.floor(1000+Math.random()*9000));
 }
 
+/* ---- lightweight visit tracking (no personal data) ---- */
+const SID=(function(){try{return Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);}catch(e){return '';}})();
+const TRACKED={};
+function track(page,id){
+  try{
+    const k=page+':'+(id||''); if(TRACKED[k])return; TRACKED[k]=1;
+    let ref='';
+    try{ref=document.referrer||'';}catch(e){}
+    try{const u=new URLSearchParams(location.search); const utm=u.get('utm_source')||u.get('utm_medium')||''; if(utm)ref='utm:'+utm+(ref?(' | '+ref):'');}catch(e){}
+    if(!ref)ref='direct';
+    const pr=postJSON({type:'visit',page:page,id:id||'',ref:String(ref).slice(0,140),sid:SID});
+    if(pr&&pr.catch)pr.catch(function(){});
+  }catch(e){}
+}
+
 const view=document.getElementById('view'), brandEl=document.getElementById('brandname');
 let shown=24;
 
@@ -617,12 +632,13 @@ function route(){
   document.body.classList.remove('prod');
   document.body.classList.toggle('sub', h!=='#/' && h!=='#');
   if(!USER && !isGuest() && h!=='#/signup' && h!=='#/login'){
+    track('home');
     loginView();
     document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on', false));
     window.scrollTo(0,0);
     return;
   }
-  if(h==='#/'||h==='#'){ home(); }
+  if(h==='#/'||h==='#'){ home(); track('home'); }
   else if(h==='#/cats'){ catsView(); }
   else if(h==='#/search'){ searchView(); }
   else if(h==='#/offers'){ offersView(); }
@@ -631,7 +647,7 @@ function route(){
   else if(h==='#/me'){ accountView(); }
   else if(h==='#/sell'){ sellView(); }
   else if(h.indexOf('#/c/')===0){ catView(decodeURIComponent(h.slice(4))); }
-  else if(h.indexOf('#/p/')===0){ document.body.classList.add('prod'); productView(decodeURIComponent(h.slice(4))); }
+  else if(h.indexOf('#/p/')===0){ document.body.classList.add('prod'); const _pid=decodeURIComponent(h.slice(4)); productView(_pid); track('product',_pid); }
   else if(h.indexOf('#/order/')===0){ const parts=h.slice(8).split('/'); orderView(decodeURIComponent(parts[0]), parts[1]); }
   else { home(); }
   const k = h==='#/cats'?'cats':(h==='#/me'?'me':(h==='#/sell'?'sell':'home'));
